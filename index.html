@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Solo System — Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">SOLO SYSTEM — Demo</header>
+
+    <nav class="tabs">
+      <button class="tab-btn" data-tab="dashboard">Dashboard</button>
+      <button class="tab-btn" data-tab="daily">Daily Quests</button>
+      <button class="tab-btn" data-tab="weekly">Weekly Quests</button>
+      <button class="tab-btn" data-tab="major">Major Quests</button>
+      <button class="tab-btn" data-tab="chains">Quest Chains</button>
+      <button class="tab-btn" data-tab="skills">Skills</button>
+      <button class="tab-btn" data-tab="titles">Titles</button>
+      <button class="tab-btn" data-tab="achievements">Achievements</button>
+      <button class="tab-btn" data-tab="hidden">Hidden</button>
+      <button class="tab-btn" data-tab="feedback">Feedback</button>
+    </nav>
+
+    <main class="container">
+      <aside class="left">
+        <h3>System Log</h3>
+        <div id="systemLog" class="system-log"></div>
+        <h3 style="margin-top:14px">Action Log</h3>
+        <div id="log" class="log"></div>
+      </aside>
+
+      <section class="center">
+        <div id="tab-dashboard" class="tab active">
+          <div class="dashboard-grid">
+            <div class="panel dashboard-card">
+              <div class="avatar">A</div>
+              <div class="info">
+                <h2 id="name">Player</h2>
+                <div id="playerTitle" class="title">— Adaptive Unit</div>
+                <div class="level">Level <span id="level">1</span></div>
+                <div class="expbar">
+                  <div id="expFill" class="expFill"></div>
+                </div>
+                <div class="expText"><span id="exp">0</span> / <span id="expNeeded">100</span> EXP</div>
+              </div>
+            </div>
+
+            <div class="dashboard-card">
+              <div class="stats">
+                <div>STR: <span id="str">5</span></div>
+                <div>AGI: <span id="agi">5</span></div>
+                <div>INT: <span id="int">5</span></div>
+                <div>Discipline: <span id="discipline">5</span></div>
+                <div>Endurance: <span id="endurance">5</span></div>
+              </div>
+              <div class="points-display">Points: <span id="points">0</span></div>
+              <div class="streak-display">Streak: <span id="streak">0</span> days</div>
+            </div>
+
+            <div class="dashboard-card">
+              <h3>System Analysis</h3>
+              <div id="systemAnalysis" class="analysis"></div>
+            </div>
+
+            <div class="dashboard-card">
+              <h3>Notifications</h3>
+              <div id="notif" class="notif"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-daily" class="tab hidden">
+          <div class="tab-header">
+            <h3>Daily Quests</h3>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button id="refreshQuestsBtn">System Roll</button>
+              <span id="refreshStatus" style="font-size:12px;color:var(--muted)"></span>
+            </div>
+          </div>
+          <div id="dailyQuests" class="quests"></div>
+        </div>
+
+        <div id="tab-weekly" class="tab hidden">
+          <div class="tab-header">
+            <h3>Weekly Quests</h3>
+          </div>
+          <div id="weeklyQuests" class="quests"></div>
+        </div>
+
+        <div id="tab-major" class="tab hidden">
+          <div class="tab-header">
+            <h3>Major Quests</h3>
+          </div>
+          <div id="majorQuests" class="quests"></div>
+        </div>
+
+        <div id="tab-chains" class="tab hidden">
+          <div class="tab-header">
+            <h3>Quest Chains</h3>
+          </div>
+          <div id="chainInventory" class="quests"></div>
+        </div>
+
+        <div id="tab-skills" class="tab hidden">
+          <div class="tab-header">
+            <h3>Skills</h3>
+          </div>
+          <div id="skillInventory" class="quests"></div>
+        </div>
+
+        <div id="tab-titles" class="tab hidden">
+          <div class="tab-header">
+            <h3>Titles</h3>
+          </div>
+          <div id="titleInventory" class="quests"></div>
+        </div>
+
+        <div id="tab-achievements" class="tab hidden">
+          <div class="tab-header">
+            <h3>Achievements & Badges</h3>
+          </div>
+          <div id="achievementInventory" class="quests"></div>
+        </div>
+
+        <div id="tab-hidden" class="tab hidden">
+          <div class="tab-header">
+            <h3>Hidden Content</h3>
+          </div>
+          <div id="hiddenQuests" class="quests"></div>
+        </div>
+
+        <div id="tab-feedback" class="tab hidden">
+          <div class="tab-header">
+            <h3>Feedback / Reflection</h3>
+          </div>
+          <textarea id="feedbackText" placeholder="Write what you did today..." rows="6" style="width:100%;padding:10px;border-radius:8px;background:rgba(0,0,0,0.4);color:#e6eef6;border:1px solid rgba(255,255,255,0.03)"></textarea>
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <button id="analyzeBtn">Analyze</button>
+            <div id="feedbackResult" style="flex:1"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <h4>Notifications</h4>
+        <div id="notif" class="notif"></div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

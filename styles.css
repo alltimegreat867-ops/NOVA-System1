@@ -1,0 +1,80 @@
+:root{
+  --bg:#0b0f12;
+  --panel:#0f1720;
+  --accent:#ff7b2d;
+  --muted:#9aa3ad;
+}
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#071018 0%,#071018 60%,#071018 100%);color:#e6eef6}
+.top{padding:14px 20px;background:#071018;border-bottom:1px solid rgba(255,255,255,0.03);font-weight:700}
+.container{display:grid;grid-template-columns:260px 1fr 300px;gap:18px;padding:20px}
+.left,.right{background:var(--panel);padding:14px;border-radius:8px;height:calc(100vh - 120px);overflow:auto}
+.center{padding:14px}
+.panel{display:flex;gap:14px;align-items:center;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);padding:16px;border-radius:10px}
+.avatar{width:96px;height:96px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffb78c);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:#071018}
+.info h2{margin:0 0 6px 0}
+.title{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:8px}
+.level{color:var(--muted);margin-bottom:8px}
+.expbar{width:320px;height:14px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden}
+.expFill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#ffb16b);transition:width 800ms cubic-bezier(0.34, 1.56, 0.64, 1);box-shadow:0 0 12px rgba(255,123,45,0.6)}
+.expText{color:var(--muted);margin-top:8px}
+.stats{display:flex;gap:12px;margin-top:14px;color:var(--muted)}
+.points-display{margin-top:16px;padding:10px;background:rgba(255,255,255,0.02);border-radius:8px;color:var(--accent);font-weight:700}
+.streak-display{margin-top:8px;padding:10px;background:rgba(255,200,100,0.1);border-radius:8px;color:#ffcc66;font-weight:700;border:1px solid rgba(255,200,100,0.2)}
+.system-log{background:rgba(255,255,255,0.02);height:180px;padding:10px;border-radius:6px;overflow:auto;font-size:11px;color:var(--accent);border:1px solid rgba(255,123,45,0.2);margin-bottom:10px}
+.system-log div{margin:4px 0;padding:4px 0;border-bottom:1px solid rgba(255,123,45,0.1)}
+.system-log div:last-child{border-bottom:none}
+.log{background:rgba(255,255,255,0.02);height:calc(100% - 200px);padding:10px;border-radius:6px;overflow:auto;font-size:13px}
+.controls{display:flex;gap:8px;margin-top:10px}
+button{background:#0b1116;border:1px solid rgba(255,255,255,0.03);color:var(--muted);padding:8px 10px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+.list{padding-left:18px}
+.notif{min-height:80px;background:rgba(255,255,255,0.02);padding:8px;border-radius:6px;color:var(--muted);overflow:auto}
+.lvl-pop{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:linear-gradient(90deg,var(--accent),#ffd59c);color:#071018;padding:18px 28px;border-radius:10px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.6);}
+
+/* Quests */
+.quests{display:flex;flex-direction:column;gap:8px}
+.quest{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)}
+.quest.rarity-uncommon{border-color:rgba(100,200,100,0.3);background:rgba(100,200,100,0.05)}
+.quest.rarity-rare{border-color:rgba(150,100,255,0.3);background:rgba(150,100,255,0.05)}
+.quest.rarity-epic{border-color:rgba(255,150,0,0.3);background:rgba(255,150,0,0.08)}
+.quest .meta{font-size:13px;color:var(--muted)}
+.quest button{padding:6px 10px;border-radius:6px}
+.quest.completed{opacity:0.45;filter:grayscale(40%);background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent);border-color:rgba(255,255,255,0.02)}
+.quest.completed .meta{text-decoration:line-through}
+.quest .reward{font-weight:700;color:var(--accent);margin-right:12px}
+.rarity-badge{margin-left:6px;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;background:rgba(255,255,255,0.1)}
+.quest.rarity-uncommon .rarity-badge{background:rgba(100,200,100,0.3);color:#90ff90}
+.quest.rarity-rare .rarity-badge{background:rgba(150,100,255,0.3);color:#d0b0ff}
+.quest.rarity-epic .rarity-badge{background:rgba(255,150,0,0.3);color:#ffcc66}
+
+/* Category Tags */
+.category-tag{display:inline-block;padding:3px 8px;border-radius:4px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);font-weight:600;margin-bottom:4px}
+.quest.rarity-uncommon .category-tag{border-color:rgba(100,200,100,0.3)}
+.quest.rarity-rare .category-tag{border-color:rgba(150,100,255,0.3)}
+.quest.rarity-epic .category-tag{border-color:rgba(255,150,0,0.3)}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:transparent;border-bottom:1px solid rgba(255,255,255,0.03)}
+.tab-btn{background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer;transition:all 180ms ease}
+.tab-btn.active{background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);color:var(--accent);border-color:var(--accent)}
+.tab{display:none;animation:fadeTab 220ms ease}
+.tab.active{display:block}
+.tab-header{margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dashboard-grid{display:grid;gap:12px}
+.dashboard-card{background:linear-gradient(90deg,rgba(255,255,255,0.03),transparent);padding:16px;border-radius:10px}
+.dashboard-card h3{margin-top:0;margin-bottom:10px}
+@keyframes fadeTab{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Feedback */
+#feedbackResult{margin-left:8px;color:var(--muted);font-size:14px}
+
+/* Achievements */
+.achievement-card{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04)}
+.achievement-card.unlocked{border-color:rgba(255,200,100,0.3);background:rgba(255,200,100,0.08)}
+.achievement-card.locked{opacity:0.8}
+.achievement-badge{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:rgba(255,255,255,0.06)}
+.achievement-badge.unlocked{background:linear-gradient(135deg,var(--accent),#ffb16b);color:#071018}
+.achievement-badge.locked{color:var(--muted);filter:grayscale(1)}
+.achievement-content{flex:1}
+.achievement-meta{font-size:12px;color:var(--muted);line-height:1.35}
